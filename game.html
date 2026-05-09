@@ -1,0 +1,224 @@
+
+<!doctype html>
+<html lang="mk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бушава Азбука - Игра</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sina: #004E89;
+      --zelena: #4CAF50;
+      --nebesno: #64B5F6;
+      --zolta: #FFD23F;
+      --portok: #FF6B35;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(to bottom, #64B5F6, #49b8c7);
+      font-family: 'Fredoka One', cursive;
+      position: relative;
+    }
+
+    /* Background Grid */
+    .jungle-grid {
+      background-image: radial-gradient(rgba(0,0,0,0.18) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Floating Letters */
+    .floating-letter {
+      position: absolute;
+      color: rgba(255,255,255,0.15);
+      user-select: none;
+      pointer-events: none;
+      animation: float-letter 6s ease-in-out infinite;
+    }
+
+    @keyframes float-letter {
+      0%,100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-20px) rotate(5deg);
+      }
+    }
+
+    /* Main Game Window */
+    .game-window {
+      background: rgba(0,0,0,0.18);
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      border: 8px solid rgba(255,255,255,0.18);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+      overflow: hidden;
+    }
+
+    .game-screen {
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .game-screen::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.28);
+    }
+
+    .play-btn {
+      transition: all .25s ease;
+      box-shadow: 0 10px 0 #14863c;
+    }
+
+    .play-btn:hover {
+      transform: translateY(6px) scale(1.03);
+      box-shadow: 0 4px 0 #14863c;
+    }
+
+    .control-btn {
+      transition: all .2s ease;
+    }
+
+    .control-btn:hover {
+      transform: translateY(-5px) scale(1.08);
+    }
+
+    @media (max-width: 768px) {
+      .game-window {
+        border-radius: 22px;
+      }
+
+      .play-btn {
+        width: 220px !important;
+        height: 180px !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="jungle-grid absolute inset-0 opacity-10"></div>
+
+  <!-- Floating Letters -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
+
+    <div class="floating-letter text-[7rem] top-[5%] left-[5%]">А</div>
+    <div class="floating-letter text-[5rem] top-[18%] right-[10%]" style="animation-delay:1s;">Б</div>
+    <div class="floating-letter text-[6rem] top-[42%] left-[12%]" style="animation-delay:2s;">В</div>
+    <div class="floating-letter text-[8rem] top-[65%] right-[14%]" style="animation-delay:.5s;">Г</div>
+    <div class="floating-letter text-[5rem] bottom-[10%] left-[30%]" style="animation-delay:1.4s;">Д</div>
+    <div class="floating-letter text-[6rem] top-[20%] left-[42%]" style="animation-delay:2.2s;">Ж</div>
+
+  </div>
+
+  <div class="relative z-10 min-h-screen flex flex-col items-center px-4 py-5 md:px-8 md:py-6">
+
+    <!-- Top Bar -->
+    <div class="w-full flex items-center justify-between mb-4 md:mb-6">
+
+      <!-- Logo -->
+      <a href="index.html"
+        class="transition-all duration-300 hover:translate-y-1 hover:scale-105">
+
+        <img
+          src="sliki/logo.png"
+          alt="Logo"
+          class="w-[170px] md:w-[240px] object-contain">
+
+      </a>
+
+      <!-- Back Button -->
+      <a
+        href="index.html"
+        class="w-14 h-14 md:w-20 md:h-20 rounded-full flex items-center justify-center text-white text-4xl transition-all duration-300 hover:scale-110 hover:rotate-[-8deg]"
+        style="background:var(--portok); box-shadow:0 8px 0 #9a3510;">
+        ←
+      </a>
+
+    </div>
+
+    <!-- Main Game Window -->
+    <div class="game-window w-full max-w-[1100px]">
+
+      <!-- Game Area -->
+      <div
+        class="game-screen relative w-full h-[420px] md:h-[620px] flex items-center justify-center"
+        style="background-image:url('sliki/game-bg.jpg');">
+
+        <!-- Play Button -->
+        <button
+          class="play-btn relative z-10 w-[260px] h-[210px] md:w-[340px] md:h-[260px] rounded-[30px] flex flex-col items-center justify-center gap-4 border-[8px] border-white/20"
+          style="background:#00c853;">
+
+          <div class="text-7xl md:text-8xl text-white leading-none">▶</div>
+
+          <div class="text-white text-3xl md:text-5xl tracking-wide">
+            PLAY GAME
+          </div>
+
+        </button>
+
+      </div>
+
+      <!-- Controls -->
+      <div
+        class="bg-[#FFD23F] p-4 md:p-6 flex flex-wrap items-center justify-center gap-4 md:gap-8">
+
+        <button class="control-btn flex flex-col items-center text-[#004E89] gap-2">
+          <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#2196F3] flex items-center justify-center text-4xl text-white">
+            🔊
+          </div>
+          <span class="text-sm md:text-lg">ЗВУК</span>
+        </button>
+
+        <button class="control-btn flex flex-col items-center text-[#004E89] gap-2">
+          <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#2196F3] flex items-center justify-center text-4xl text-white">
+            🎵
+          </div>
+          <span class="text-sm md:text-lg">МУЗИКА</span>
+        </button>
+
+        <button class="control-btn flex flex-col items-center text-[#004E89] gap-2">
+          <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#2196F3] flex items-center justify-center text-4xl text-white">
+            💬
+          </div>
+          <span class="text-sm md:text-lg">ГЛАС</span>
+        </button>
+
+        <button class="control-btn flex flex-col items-center text-[#004E89] gap-2">
+          <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#FF6B35] flex items-center justify-center text-4xl text-white">
+            ⚙
+          </div>
+          <span class="text-sm md:text-lg">ПОВЕЌЕ</span>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
+```

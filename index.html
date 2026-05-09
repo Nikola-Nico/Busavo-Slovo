@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="mk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бушава Азбука</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --portok: #FF6B35;
+      --sina: #004E89;
+      --zolta: #FFD23F;
+      --crvena: #EE4266;
+      --zelena: #4CAF50;
+      --nebesno: #64B5F6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--nebesno);
+      font-family: 'Fredoka One', cursive;
+      overflow: hidden;
+      min-height: 100vh;
+      transition: background 0.6s ease;
+    }
+
+    body.tutorial-bg {
+      background: linear-gradient(to bottom, #8b5fa5, #e63572);
+    }
+
+    .jungle-grid {
+      background-image: radial-gradient(#333 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    @keyframes btn-bounce {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      25% {
+        transform: translateY(-16px) scale(1.05);
+      }
+
+      50% {
+        transform: translateY(-8px) scale(1.02);
+      }
+
+      75% {
+        transform: translateY(-14px) scale(1.04);
+      }
+    }
+
+    @keyframes bounce-slow {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-18px);
+      }
+    }
+
+    @keyframes shadow-pulse {
+
+      0%,
+      100% {
+        transform: scaleX(1);
+        opacity: .15;
+      }
+
+      50% {
+        transform: scaleX(.7);
+        opacity: .08;
+      }
+    }
+
+    @keyframes vine-sway-left {
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      25% {
+        transform: rotate(3deg);
+      }
+
+      75% {
+        transform: rotate(-2deg);
+      }
+    }
+
+    @keyframes vine-sway-right {
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      25% {
+        transform: rotate(-3deg);
+      }
+
+      75% {
+        transform: rotate(2deg);
+      }
+    }
+
+    @keyframes letter-img-pop {
+      0% {
+        transform: scale(0.7) translateY(30px);
+        opacity: 0;
+      }
+
+      70% {
+        transform: scale(1.05) translateY(-6px);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .animate-bounce-slow {
+      animation: bounce-slow 2s ease-in-out infinite;
+    }
+
+    .animate-shadow-pulse {
+      animation: shadow-pulse 2s ease-in-out infinite;
+    }
+
+    .btn-igri:hover {
+      animation: btn-bounce 0.6s ease infinite;
+    }
+
+    .btn-tutorial:hover {
+      animation: btn-bounce 0.6s ease infinite;
+    }
+
+    @keyframes vine-sway-left {
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      25% {
+        transform: rotate(5deg);
+      }
+
+      75% {
+        transform: rotate(-4deg);
+      }
+    }
+
+    @keyframes vine-sway-right {
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      25% {
+        transform: rotate(-5deg);
+      }
+
+      75% {
+        transform: rotate(4deg);
+      }
+    }
+
+    .vines-left:hover {
+      animation: vine-sway-left 1.2s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .vines-right:hover {
+      animation: vine-sway-right 1.2s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .letter-img {
+      animation: letter-img-pop 0.45s cubic-bezier(.34, 1.4, .64, 1) both;
+    }
+
+    #alphabet-display {
+      font-size: 18rem;
+      font-family: 'Fredoka One', cursive;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 6px 6px 0 var(--sina), -2px -2px 0 var(--sina), 2px -2px 0 var(--sina), -2px 2px 0 var(--sina);
+      line-height: 1;
+      transition: opacity 0.25s ease;
+      user-select: none;
+    }
+
+    .game-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 22px 22px 50% 50%;
+    }
+
+    .underground {
+      position: absolute;
+      bottom: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 25;
+      background: #3b1f0a;
+      transition: bottom 0.7s cubic-bezier(0.34, 1.2, 0.64, 1);
+    }
+
+    .underground.open {
+      bottom: 0;
+    }
+
+    .underground::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 3px 2px at 12% 20%, #5a3510 0%, transparent 100%),
+        radial-gradient(ellipse 2px 3px at 35% 55%, #4a2a08 0%, transparent 100%),
+        radial-gradient(ellipse 4px 2px at 68% 30%, #5a3510 0%, transparent 100%),
+        radial-gradient(ellipse 2px 4px at 85% 70%, #4a2a08 0%, transparent 100%),
+        radial-gradient(ellipse 3px 2px at 50% 80%, #5a3510 0%, transparent 100%);
+      background-size: 200px 200px;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .tutorial-panel {
+      position: absolute;
+      right: -100%;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 25;
+      background: linear-gradient(to bottom, #8b5fa5, #e63572);
+      transition: right 0.7s cubic-bezier(0.34, 1.2, 0.64, 1);
+    }
+
+    .tutorial-panel.open {
+      right: 0;
+    }
+
+    .tutorial-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(255, 200, 230, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .tutorial-edge::after {
+      content: '';
+      position: absolute;
+      right: -14px;
+      top: 0;
+      width: 14px;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .underground-edge::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 0;
+      width: 100%;
+      height: 14px;
+      background: #5a3a10;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .floating-letter {
+      position: absolute;
+      font-family: 'Fredoka One', cursive;
+      color: rgba(255, 255, 255, 0.14);
+      text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.08);
+      user-select: none;
+      pointer-events: none;
+      animation: float-letter 6s ease-in-out infinite;
+    }
+
+    @keyframes float-letter {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-18px) rotate(4deg);
+      }
+    }
+
+    /* Vine hover animation */
+    .vines-left,
+    .vines-right {
+      pointer-events: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .vines-left:hover {
+      animation: vine-sway-left 1.2s ease-in-out infinite;
+      transform-origin: top left;
+    }
+
+    .vines-right:hover {
+      animation: vine-sway-right 1.2s ease-in-out infinite;
+      transform-origin: top right;
+    }
+  </style>
+</head>
+  <div class="jungle-grid absolute inset-0 opacity-10 pointer-events-none"></div>
+  
+<body>
+   <div class="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
+
+  <div class="floating-letter text-[7rem] top-[8%] left-[6%]">А</div>
+
+  <div class="floating-letter text-[5rem] top-[18%] right-[12%]"
+    style="animation-delay:1s;">
+    Б
+  </div>
+
+  <div class="floating-letter text-[6rem] top-[32%] left-[18%]"
+    style="animation-delay:2s;">
+    В
+  </div>
+
+  <div class="floating-letter text-[8rem] top-[48%] right-[20%]"
+    style="animation-delay:0.5s;">
+    Г
+  </div>
+
+  <div class="floating-letter text-[5rem] bottom-[28%] left-[10%]"
+    style="animation-delay:1.4s;">
+    Д
+  </div>
+
+  <div class="floating-letter text-[7rem] bottom-[12%] right-[8%]"
+    style="animation-delay:2.2s;">
+    Ѓ
+  </div>
+
+  <div class="floating-letter text-[4rem] top-[60%] left-[40%]"
+    style="animation-delay:1.8s;">
+    Е
+  </div>
+
+  <div class="floating-letter text-[6rem] top-[12%] left-[45%]"
+    style="animation-delay:0.7s;">
+    Ж
+  </div>
+
+  <div class="floating-letter text-[5rem] bottom-[40%] right-[38%]"
+    style="animation-delay:1.3s;">
+    З
+  </div>
+
+  <div class="floating-letter text-[7rem] top-[70%] left-[70%]"
+    style="animation-delay:2.6s;">
+    И
+  </div>
+
+</div>
+  <div class="relative min-h-screen h-screen flex flex-col items-center justify-between p-6 overflow-hidden">
+
+    <div class="jungle-grid absolute inset-0 opacity-10 pointer-events-none"></div>
+
+    <div id="logo-container" class="relative z-10 w-full flex justify-center mt-6">
+
+      <a href="#"
+        class="w-[360px] h-[110px] flex items-center justify-center transition-all duration-300 hover:translate-y-2 hover:scale-105">
+
+        <img src="sliki/Image_20260509_145215_196__1_-removebg-preview (1).png" alt="Logo"
+          class="max-h-full max-w-full object-contain">
+
+      </a>
+
+    </div>
+
+
+    <main class="relative z-10 flex flex-row items-center justify-center gap-16 w-full mt-auto mb-32">
+
+      <button
+        class="btn-igri game-btn w-44 h-44 rounded-full border-[10px] flex flex-col items-center justify-center gap-1.5 cursor-pointer relative top-0 transition-all duration-100"
+        style="background:var(--zolta); border-color:var(--crvena); box-shadow:0 12px 0 0 #c4962c;">
+        <span class="text-6xl leading-none transition-transform duration-200">🎮</span>
+        <span class="font-fredoka text-lg uppercase tracking-wider"
+          style="color:var(--crvena); font-family:'Fredoka One',cursive;">Игри</span>
+      </button>
+
+      <div class="flex flex-col items-center" id="letter-stage">
+
+        <div id="letter-wrapper" class="animate-bounce-slow">
+          <span id="alphabet-display" class="block">А</span>
+          <img id="letter-img" src="" alt="" class="letter-img hidden"
+            style="height:18rem; width:auto; max-width:18rem; object-fit:contain;">
+        </div>
+
+        <div class="animate-shadow-pulse rounded-full mt-4"
+          style="width:160px; height:20px; background:rgba(0,0,0,0.15); filter:blur(8px);"></div>
+      </div>
+
+      <button
+        class="btn-tutorial game-btn w-44 h-44 rounded-full border-[10px] flex flex-col items-center justify-center gap-1.5 cursor-pointer relative top-0 transition-all duration-100"
+        style="background:var(--portok); border-color:var(--sina); box-shadow:0 12px 0 0 #003366;">
+        <span class="text-6xl leading-none transition-transform duration-200">📺</span>
+        <span class="text-lg uppercase tracking-wider text-white"
+          style="font-family:'Fredoka One',cursive;">Туторијал</span>
+      </button>
+
+    </main>
+
+    <div class="vines-left absolute top-0 left-0 h-full w-40 z-[4] pointer-events-none">
+      <svg viewBox="0 0 160 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMin meet"
+        class="w-full h-full">
+        <path
+          d="M 20 0 C 35 60, 10 120, 30 180 C 50 240, 15 300, 35 360 C 55 420, 20 480, 40 540 C 60 600, 25 660, 45 720 C 60 770, 50 790, 55 800"
+          fill="none" stroke="#5a8c38" stroke-width="5" stroke-linecap="round" />
+        <path
+          d="M 0 40 C 20 100, 5 150, 25 210 C 45 270, 10 330, 30 400 C 50 460, 15 520, 35 580 C 55 640, 30 700, 50 760 C 60 790, 58 800, 60 800"
+          fill="none" stroke="#3d7a28" stroke-width="4" stroke-linecap="round" />
+        <path d="M 50 0 C 55 80, 40 140, 60 200 C 75 250, 55 310, 70 370 C 85 430, 60 490, 75 560" fill="none"
+          stroke="#4a9c35" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="42" cy="175" rx="28" ry="12" fill="#4CAF50" transform="rotate(40 42 175)" />
+        <ellipse cx="42" cy="175" rx="22" ry="9" fill="#66bb6a" transform="rotate(40 42 175)" />
+        <ellipse cx="18" cy="230" rx="30" ry="13" fill="#388e3c" transform="rotate(-50 18 230)" />
+        <ellipse cx="40" cy="290" rx="26" ry="11" fill="#4CAF50" transform="rotate(35 40 290)" />
+        <ellipse cx="12" cy="355" rx="32" ry="13" fill="#43a047" transform="rotate(-45 12 355)" />
+        <ellipse cx="38" cy="410" rx="24" ry="10" fill="#66bb6a" transform="rotate(40 38 410)" />
+        <ellipse cx="15" cy="480" rx="28" ry="12" fill="#4CAF50" transform="rotate(-40 15 480)" />
+        <ellipse cx="42" cy="540" rx="26" ry="11" fill="#388e3c" transform="rotate(35 42 540)" />
+        <ellipse cx="20" cy="620" rx="30" ry="13" fill="#43a047" transform="rotate(-50 20 620)" />
+        <ellipse cx="45" cy="700" rx="24" ry="10" fill="#4CAF50" transform="rotate(40 45 700)" />
+        <ellipse cx="32" cy="120" rx="24" ry="10" fill="#2e7d32" transform="rotate(-35 32 120)" />
+        <ellipse cx="5" cy="195" rx="26" ry="11" fill="#388e3c" transform="rotate(45 5 195)" />
+        <ellipse cx="28" cy="330" rx="22" ry="9" fill="#4CAF50" transform="rotate(-40 28 330)" />
+        <ellipse cx="8" cy="460" rx="28" ry="12" fill="#43a047" transform="rotate(50 8 460)" />
+        <ellipse cx="30" cy="600" rx="24" ry="10" fill="#388e3c" transform="rotate(-35 30 600)" />
+        <circle cx="38" cy="195" r="5" fill="#FF6B35" />
+        <circle cx="12" cy="365" r="4" fill="#EE4266" />
+        <circle cx="40" cy="550" r="5" fill="#FFD23F" />
+        <circle cx="15" cy="640" r="4" fill="#FF6B35" />
+        <path d="M 0 60 C 30 40, 70 55, 80 80 C 70 95, 40 90, 0 80 Z" fill="#2d6a35" />
+        <path d="M 0 60 C 10 30, 40 20, 60 45 C 50 65, 20 70, 0 60 Z" fill="#3aaa55" />
+        <path d="M 15 50 C 45 25, 85 35, 95 60 C 80 75, 50 70, 15 60 Z" fill="#4CAF50" opacity="0.8" />
+      </svg>
+    </div>
+
+    <div class="vines-right absolute top-0 right-0 h-full w-40 z-[4] pointer-events-none">
+      <svg viewBox="0 0 160 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMin meet"
+        class="w-full h-full">
+        <path
+          d="M 140 0 C 125 60, 150 120, 130 180 C 110 240, 145 300, 125 360 C 105 420, 140 480, 120 540 C 100 600, 135 660, 115 720 C 100 770, 110 790, 105 800"
+          fill="none" stroke="#5a8c38" stroke-width="5" stroke-linecap="round" />
+        <path
+          d="M 160 40 C 140 100, 155 150, 135 210 C 115 270, 150 330, 130 400 C 110 460, 145 520, 125 580 C 105 640, 130 700, 110 760 C 100 790, 102 800, 100 800"
+          fill="none" stroke="#3d7a28" stroke-width="4" stroke-linecap="round" />
+        <path d="M 110 0 C 105 80, 120 140, 100 200 C 85 250, 105 310, 90 370 C 75 430, 100 490, 85 560" fill="none"
+          stroke="#4a9c35" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="118" cy="175" rx="28" ry="12" fill="#4CAF50" transform="rotate(-40 118 175)" />
+        <ellipse cx="118" cy="175" rx="22" ry="9" fill="#66bb6a" transform="rotate(-40 118 175)" />
+        <ellipse cx="142" cy="230" rx="30" ry="13" fill="#388e3c" transform="rotate(50 142 230)" />
+        <ellipse cx="120" cy="290" rx="26" ry="11" fill="#4CAF50" transform="rotate(-35 120 290)" />
+        <ellipse cx="148" cy="355" rx="32" ry="13" fill="#43a047" transform="rotate(45 148 355)" />
+        <ellipse cx="122" cy="410" rx="24" ry="10" fill="#66bb6a" transform="rotate(-40 122 410)" />
+        <ellipse cx="145" cy="480" rx="28" ry="12" fill="#4CAF50" transform="rotate(40 145 480)" />
+        <ellipse cx="118" cy="540" rx="26" ry="11" fill="#388e3c" transform="rotate(-35 118 540)" />
+        <ellipse cx="140" cy="620" rx="30" ry="13" fill="#43a047" transform="rotate(50 140 620)" />
+        <ellipse cx="115" cy="700" rx="24" ry="10" fill="#4CAF50" transform="rotate(-40 115 700)" />
+        <ellipse cx="128" cy="120" rx="24" ry="10" fill="#2e7d32" transform="rotate(35 128 120)" />
+        <ellipse cx="155" cy="195" rx="26" ry="11" fill="#388e3c" transform="rotate(-45 155 195)" />
+        <ellipse cx="132" cy="330" rx="22" ry="9" fill="#4CAF50" transform="rotate(40 132 330)" />
+        <ellipse cx="152" cy="460" rx="28" ry="12" fill="#43a047" transform="rotate(-50 152 460)" />
+        <ellipse cx="130" cy="600" rx="24" ry="10" fill="#388e3c" transform="rotate(35 130 600)" />
+        <circle cx="122" cy="195" r="5" fill="#FF6B35" />
+        <circle cx="148" cy="365" r="4" fill="#EE4266" />
+        <circle cx="120" cy="550" r="5" fill="#FFD23F" />
+        <circle cx="145" cy="640" r="4" fill="#FF6B35" />
+        <path d="M 160 60 C 130 40, 90 55, 80 80 C 90 95, 120 90, 160 80 Z" fill="#2d6a35" />
+        <path d="M 160 60 C 150 30, 120 20, 100 45 C 110 65, 140 70, 160 60 Z" fill="#3aaa55" />
+        <path d="M 145 50 C 115 25, 75 35, 65 60 C 80 75, 110 70, 145 60 Z" fill="#4CAF50" opacity="0.8" />
+      </svg>
+    </div>
+
+    <footer class="absolute bottom-0 left-0 right-0 z-[1] h-[340px] w-full pointer-events-none">
+      <div class="absolute inset-0 w-full h-full">
+        <svg viewBox="0 0 1200 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice"
+          class="absolute bottom-0 left-0 w-full h-full">
+          <rect x="0" y="170" width="1200" height="90" fill="#3a7d44" />
+          <path
+            d="M 300 260 C 330 190, 380 130, 440 95 C 490 65, 550 52, 600 50 C 650 48, 710 55, 760 80 C 820 110, 870 170, 900 260 Z"
+            fill="#c8a060" stroke="#a07840" stroke-width="2" />
+          <path
+            d="M 340 260 C 368 198, 410 145, 462 112 C 508 83, 562 70, 608 68 C 655 66, 714 74, 762 98 C 816 126, 858 183, 875 260 Z"
+            fill="#d4aa72" opacity="0.45" />
+          <line x1="594" y1="56" x2="592" y2="80" stroke="#b89050" stroke-width="3" stroke-dasharray="6,9"
+            stroke-linecap="round" />
+          <line x1="614" y1="53" x2="612" y2="77" stroke="#b89050" stroke-width="3" stroke-dasharray="6,9"
+            stroke-linecap="round" />
+          <line x1="634" y1="54" x2="631" y2="78" stroke="#b89050" stroke-width="3" stroke-dasharray="6,9"
+            stroke-linecap="round" />
+          <ellipse cx="520" cy="140" rx="6" ry="3.5" fill="#b0906a" opacity="0.7" />
+          <ellipse cx="590" cy="100" rx="5" ry="3" fill="#b0906a" opacity="0.7" />
+          <ellipse cx="650" cy="98" rx="6" ry="3.5" fill="#b0906a" opacity="0.7" />
+          <ellipse cx="720" cy="130" rx="5" ry="3" fill="#b0906a" opacity="0.6" />
+          <ellipse cx="560" cy="175" rx="4" ry="2.5" fill="#b0906a" opacity="0.6" />
+          <ellipse cx="680" cy="168" rx="4" ry="2.5" fill="#b0906a" opacity="0.6" />
+          <ellipse cx="60" cy="190" rx="120" ry="85" fill="#2d6a35" />
+          <ellipse cx="190" cy="180" rx="100" ry="72" fill="#2d6a35" />
+          <ellipse cx="300" cy="185" rx="80" ry="60" fill="#286030" />
+          <rect x="92" y="80" width="18" height="130" rx="8" fill="#7a5c32" />
+          <ellipse cx="101" cy="82" rx="58" ry="18" fill="#3aaa55" transform="rotate(-30 101 82)" />
+          <ellipse cx="101" cy="82" rx="58" ry="18" fill="#3aaa55" transform="rotate(10 101 82)" />
+          <ellipse cx="101" cy="82" rx="56" ry="18" fill="#43c464" transform="rotate(-55 101 82)" />
+          <ellipse cx="101" cy="82" rx="42" ry="14" fill="#43c464" transform="rotate(38 101 82)" />
+          <ellipse cx="40" cy="200" rx="75" ry="50" fill="#4CAF50" />
+          <ellipse cx="130" cy="192" rx="72" ry="48" fill="#4CAF50" />
+          <ellipse cx="85" cy="185" rx="55" ry="42" fill="#66bb6a" />
+          <ellipse cx="48" cy="192" rx="32" ry="20" fill="#81c784" opacity="0.55" />
+          <ellipse cx="140" cy="183" rx="30" ry="17" fill="#81c784" opacity="0.55" />
+          <circle cx="168" cy="178" r="9" fill="#FF6B35" />
+          <circle cx="168" cy="178" r="4" fill="#FFD23F" />
+          <circle cx="150" cy="186" r="7" fill="#EE4266" />
+          <circle cx="150" cy="186" r="3" fill="#FFD23F" />
+          <rect x="210" y="120" width="8" height="90" rx="4" fill="#5a8c38" />
+          <ellipse cx="210" cy="126" rx="34" ry="14" fill="#4CAF50" transform="rotate(-42 210 126)" />
+          <ellipse cx="210" cy="138" rx="30" ry="12" fill="#66bb6a" transform="rotate(32 210 138)" />
+          <path d="M 310 260 C 285 225, 260 195, 278 165 C 290 145, 315 158, 320 178 C 326 198, 318 228, 310 260 Z"
+            fill="#2e7d32" />
+          <path d="M 310 260 C 335 228, 355 198, 340 168 C 328 148, 305 160, 302 180 C 298 200, 306 230, 310 260 Z"
+            fill="#43a047" />
+          <ellipse cx="10" cy="210" rx="50" ry="36" fill="#388e3c" />
+          <ellipse cx="1140" cy="190" rx="120" ry="85" fill="#2d6a35" />
+          <ellipse cx="1010" cy="180" rx="100" ry="72" fill="#2d6a35" />
+          <ellipse cx="900" cy="185" rx="80" ry="60" fill="#286030" />
+          <rect x="1090" y="75" width="18" height="135" rx="8" fill="#7a5c32" />
+          <ellipse cx="1099" cy="77" rx="58" ry="18" fill="#3aaa55" transform="rotate(30 1099 77)" />
+          <ellipse cx="1099" cy="77" rx="58" ry="18" fill="#3aaa55" transform="rotate(-10 1099 77)" />
+          <ellipse cx="1099" cy="77" rx="56" ry="18" fill="#43c464" transform="rotate(55 1099 77)" />
+          <ellipse cx="1099" cy="77" rx="42" ry="14" fill="#43c464" transform="rotate(-38 1099 77)" />
+          <ellipse cx="1160" cy="200" rx="75" ry="50" fill="#4CAF50" />
+          <ellipse cx="1070" cy="192" rx="72" ry="48" fill="#4CAF50" />
+          <ellipse cx="1115" cy="185" rx="55" ry="42" fill="#66bb6a" />
+          <ellipse cx="1152" cy="192" rx="32" ry="20" fill="#81c784" opacity="0.55" />
+          <ellipse cx="1060" cy="183" rx="30" ry="17" fill="#81c784" opacity="0.55" />
+          <circle cx="1032" cy="178" r="9" fill="#FF6B35" />
+          <circle cx="1032" cy="178" r="4" fill="#FFD23F" />
+          <circle cx="1050" cy="186" r="7" fill="#EE4266" />
+          <circle cx="1050" cy="186" r="3" fill="#FFD23F" />
+          <rect x="982" y="120" width="8" height="90" rx="4" fill="#5a8c38" />
+          <ellipse cx="990" cy="126" rx="34" ry="14" fill="#4CAF50" transform="rotate(42 990 126)" />
+          <ellipse cx="990" cy="138" rx="30" ry="12" fill="#66bb6a" transform="rotate(-32 990 138)" />
+          <path d="M 890 260 C 915 225, 940 195, 922 165 C 910 145, 885 158, 880 178 C 874 198, 882 228, 890 260 Z"
+            fill="#2e7d32" />
+          <path d="M 890 260 C 865 228, 845 198, 860 168 C 872 148, 895 160, 898 180 C 902 200, 894 230, 890 260 Z"
+            fill="#43a047" />
+          <ellipse cx="1190" cy="210" rx="50" ry="36" fill="#388e3c" />
+          <ellipse cx="330" cy="228" rx="18" ry="9" fill="#66bb6a" />
+          <ellipse cx="348" cy="220" rx="14" ry="7" fill="#4CAF50" />
+          <ellipse cx="365" cy="210" rx="16" ry="8" fill="#81c784" />
+          <ellipse cx="382" cy="200" rx="15" ry="7" fill="#66bb6a" />
+          <ellipse cx="400" cy="190" rx="17" ry="8" fill="#4CAF50" />
+          <ellipse cx="418" cy="180" rx="14" ry="7" fill="#66bb6a" />
+          <ellipse cx="435" cy="170" rx="16" ry="7" fill="#81c784" />
+          <ellipse cx="452" cy="160" rx="13" ry="6" fill="#4CAF50" />
+          <ellipse cx="468" cy="150" rx="15" ry="6" fill="#66bb6a" />
+          <ellipse cx="484" cy="142" rx="13" ry="6" fill="#4CAF50" />
+          <ellipse cx="870" cy="228" rx="18" ry="9" fill="#66bb6a" />
+          <ellipse cx="852" cy="220" rx="14" ry="7" fill="#4CAF50" />
+          <ellipse cx="835" cy="210" rx="16" ry="8" fill="#81c784" />
+          <ellipse cx="818" cy="200" rx="15" ry="7" fill="#66bb6a" />
+          <ellipse cx="800" cy="190" rx="17" ry="8" fill="#4CAF50" />
+          <ellipse cx="782" cy="180" rx="14" ry="7" fill="#66bb6a" />
+          <ellipse cx="765" cy="170" rx="16" ry="7" fill="#81c784" />
+          <ellipse cx="748" cy="160" rx="13" ry="6" fill="#4CAF50" />
+          <ellipse cx="732" cy="150" rx="15" ry="6" fill="#66bb6a" />
+          <ellipse cx="716" cy="142" rx="13" ry="6" fill="#4CAF50" />
+          <ellipse cx="560" cy="178" rx="9" ry="4" fill="#c8b070" opacity="0.5" />
+          <ellipse cx="640" cy="155" rx="8" ry="3.5" fill="#c8b070" opacity="0.4" />
+          <ellipse cx="700" cy="165" rx="9" ry="4" fill="#c8b070" opacity="0.5" />
+          <rect x="0" y="230" width="1200" height="30" fill="#2e7d32" />
+        </svg>
+      </div>
+    </footer>
+
+    <div class="underground flex flex-col items-center justify-center" id="underground">
+      <div class="underground-edge absolute top-0 left-0 w-full bg-[#2e7d32] border-b-[6px] border-[#1b5e20] z-[2]"
+        style="height:48px; position:absolute;"></div>
+      <svg class="absolute left-0 w-full pointer-events-none z-[2]" style="top:48px; height:80px;" viewBox="0 0 1200 80"
+        xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
+        <path d="M 80 0 C 85 30, 75 50, 80 80" fill="none" stroke="#5a3510" stroke-width="4" stroke-linecap="round" />
+        <path d="M 80 40 C 95 55, 105 60, 110 80" fill="none" stroke="#4a2a08" stroke-width="3"
+          stroke-linecap="round" />
+        <path d="M 200 0 C 195 35, 205 55, 198 80" fill="none" stroke="#5a3510" stroke-width="5"
+          stroke-linecap="round" />
+        <path d="M 200 30 C 185 50, 180 65, 175 80" fill="none" stroke="#4a2a08" stroke-width="3"
+          stroke-linecap="round" />
+        <path d="M 380 0 C 375 40, 385 60, 378 80" fill="none" stroke="#5a3510" stroke-width="4"
+          stroke-linecap="round" />
+        <path d="M 380 35 C 395 55, 400 68, 405 80" fill="none" stroke="#3d2006" stroke-width="2.5"
+          stroke-linecap="round" />
+        <path d="M 550 0 C 548 38, 555 58, 550 80" fill="none" stroke="#5a3510" stroke-width="6"
+          stroke-linecap="round" />
+        <path d="M 550 28 C 532 50, 525 66, 522 80" fill="none" stroke="#4a2a08" stroke-width="3"
+          stroke-linecap="round" />
+        <path d="M 650 0 C 655 35, 645 55, 652 80" fill="none" stroke="#5a3510" stroke-width="4"
+          stroke-linecap="round" />
+        <path d="M 650 32 C 668 52, 672 65, 675 80" fill="none" stroke="#3d2006" stroke-width="3"
+          stroke-linecap="round" />
+        <path d="M 820 0 C 815 40, 825 58, 820 80" fill="none" stroke="#5a3510" stroke-width="5"
+          stroke-linecap="round" />
+        <path d="M 820 38 C 805 56, 800 70, 797 80" fill="none" stroke="#4a2a08" stroke-width="2.5"
+          stroke-linecap="round" />
+        <path d="M 980 0 C 978 34, 985 54, 980 80" fill="none" stroke="#5a3510" stroke-width="4"
+          stroke-linecap="round" />
+        <path d="M 980 28 C 996 50, 1002 66, 1005 80" fill="none" stroke="#3d2006" stroke-width="3"
+          stroke-linecap="round" />
+        <path d="M 1120 0 C 1118 36, 1125 56, 1120 80" fill="none" stroke="#5a3510" stroke-width="5"
+          stroke-linecap="round" />
+        <path d="M 1120 30 C 1105 52, 1100 67, 1098 80" fill="none" stroke="#4a2a08" stroke-width="3"
+          stroke-linecap="round" />
+        <circle cx="80" cy="80" r="5" fill="#4a2a08" />
+        <circle cx="200" cy="80" r="6" fill="#4a2a08" />
+        <circle cx="378" cy="80" r="5" fill="#4a2a08" />
+        <circle cx="550" cy="80" r="7" fill="#4a2a08" />
+        <circle cx="652" cy="80" r="5" fill="#4a2a08" />
+        <circle cx="820" cy="80" r="6" fill="#4a2a08" />
+        <circle cx="980" cy="80" r="5" fill="#4a2a08" />
+        <circle cx="1120" cy="80" r="6" fill="#4a2a08" />
+      </svg>
+
+      <button class="back-btn absolute left-10 z-10 cursor-pointer transition-all duration-100"
+        style="top:60px; background:var(--zolta); border:4px solid #c4962c; border-radius:50px; padding:10px 24px; font-family:'Fredoka One',cursive; font-size:1.1rem; color:#7a5800; box-shadow:0 6px 0 #c4962c;"
+        id="back-btn">← Назад</button>
+
+      <div class="relative z-[5] flex flex-col items-center gap-8 w-full px-10 mt-10">
+        <div
+          style="font-family:'Fredoka One',cursive; font-size:2.8rem; color:var(--zolta); text-shadow:4px 4px 0 #8a5a00,-2px -2px 0 #8a5a00; letter-spacing:2px;">
+          🎮 Избери Игра</div>
+
+        <div class="flex items-center gap-5 w-full justify-center">
+          <button
+            class="w-[52px] h-[52px] rounded-full border-none cursor-pointer flex items-center justify-center text-2xl text-white transition-all duration-100"
+            style="background:var(--crvena); box-shadow:0 6px 0 #a01c40; font-family:'Fredoka One',cursive;">‹</button>
+
+          <div class="flex flex-row gap-6 justify-center items-stretch w-full max-w-[900px]">
+            <div
+              class="game-card flex-1 max-w-[200px] rounded-[28px] border-[6px] border-white/15 flex flex-col items-center justify-center py-6 px-3 gap-3 cursor-pointer transition-all duration-150 relative overflow-hidden hover:-translate-y-2 hover:scale-[1.03]"
+              style="background:var(--crvena); box-shadow:0 10px 0 0 #a01c40;">
+              <a href="/Busavo-Slovo/game.html">
+              <button href="game.html" class="text-6xl leading-none relative z-[1]">🐾</button>
+              </a>
+              <button class="relative z-[1] text-white uppercase tracking-wide text-center"
+                style="font-family:'Fredoka One',cursive; font-size:1.05rem; text-shadow:2px 2px 0 rgba(0,0,0,0.3);">
+              Бушава<br>Трага</span>
+            </div>
+            <div
+              class="game-card flex-1 max-w-[200px] rounded-[28px] border-[6px] border-white/15 flex flex-col items-center justify-center py-6 px-3 gap-3 cursor-pointer transition-all duration-150 relative overflow-hidden hover:-translate-y-2 hover:scale-[1.03]"
+              style="background:var(--sina); box-shadow:0 10px 0 0 #00264d;">
+              <span class="text-6xl leading-none relative z-[1]">🏙️</span>
+              <span class="relative z-[1] text-white uppercase tracking-wide text-center"
+                style="font-family:'Fredoka One',cursive; font-size:1.05rem; text-shadow:2px 2px 0 rgba(0,0,0,0.3);">Збороград</span>
+            </div>
+            <div
+              class="game-card flex-1 max-w-[200px] rounded-[28px] border-[6px] border-white/15 flex flex-col items-center justify-center py-6 px-3 gap-3 cursor-pointer transition-all duration-150 relative overflow-hidden hover:-translate-y-2 hover:scale-[1.03]"
+              style="background:var(--zelena); box-shadow:0 10px 0 0 #2a6e2a;">
+              <span class="text-6xl leading-none relative z-[1]">🌀</span>
+              <span class="relative z-[1] text-white uppercase tracking-wide text-center"
+                style="font-family:'Fredoka One',cursive; font-size:1.05rem; text-shadow:2px 2px 0 rgba(0,0,0,0.3);">Бушаво<br>Слово</span>
+            </div>
+            <div
+              class="game-card flex-1 max-w-[200px] rounded-[28px] border-[6px] border-white/15 flex flex-col items-center justify-center py-6 px-3 gap-3 cursor-pointer transition-all duration-150 relative overflow-hidden hover:-translate-y-2 hover:scale-[1.03]"
+              style="background:var(--portok); box-shadow:0 10px 0 0 #9a3510;">
+              <span class="text-6xl leading-none relative z-[1]">🏃</span>
+              <span class="relative z-[1] text-white uppercase tracking-wide text-center"
+                style="font-family:'Fredoka One',cursive; font-size:1.05rem; text-shadow:2px 2px 0 rgba(0,0,0,0.3);">Буквобег</span>
+            </div>
+          </div>
+
+          <button
+            class="w-[52px] h-[52px] rounded-full border-none cursor-pointer flex items-center justify-center text-2xl text-white transition-all duration-100"
+            style="background:var(--crvena); box-shadow:0 6px 0 #a01c40; font-family:'Fredoka One',cursive;">›</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tutorial-panel flex flex-col items-center justify-center" id="tutorial-panel">
+      <div class="tutorial-edge absolute top-0 left-0 h-full w-12 z-[2] border-r-[6px] border-black/20"
+        style="background:rgba(0,0,0,0.15); position:absolute;"></div>
+
+      <button id="back-tutorial" class="absolute z-10 cursor-pointer transition-all duration-100"
+        style="top:60px; left:72px; background:var(--zolta); border:4px solid #c4962c; border-radius:50px; padding:10px 24px; font-family:'Fredoka One',cursive; font-size:1.1rem; color:#7a5800; box-shadow:0 6px 0 #c4962c;">←
+        Назад</button>
+
+      <div class="relative z-[5] flex flex-col items-center gap-7 w-full px-16 pl-20">
+        <div
+          style="font-family:'Fredoka One',cursive; font-size:2.8rem; color:var(--zolta); text-shadow:4px 4px 0 #7a5a00,-2px -2px 0 #7a5a00; letter-spacing:2px;">
+          📺 Туторијали</div>
+        <div class="grid grid-cols-2 gap-5 w-full max-w-[860px]">
+          <div
+            class="rounded-[20px] overflow-hidden border-[5px] border-white/20 bg-black/25 flex flex-col cursor-pointer transition-all duration-150 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-yellow-300">
+            <iframe class="w-full aspect-video bg-black/40 border-none block" src="about:blank" title="Туторијал 1"
+              allowfullscreen></iframe>
+            <div class="text-white text-center px-3 py-2.5 bg-black/20 text-base"
+              style="font-family:'Fredoka One',cursive; letter-spacing:0.5px;">Бушова Трага</div>
+          </div>
+          <div
+            class="rounded-[20px] overflow-hidden border-[5px] border-white/20 bg-black/25 flex flex-col cursor-pointer transition-all duration-150 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-yellow-300">
+            <iframe class="w-full aspect-video bg-black/40 border-none block" src="about:blank" title="Туторијал 2"
+              allowfullscreen></iframe>
+            <div class="text-white text-center px-3 py-2.5 bg-black/20 text-base"
+              style="font-family:'Fredoka One',cursive; letter-spacing:0.5px;">🎵 Азбучна песна</div>
+          </div>
+          <div
+            class="rounded-[20px] overflow-hidden border-[5px] border-white/20 bg-black/25 flex flex-col cursor-pointer transition-all duration-150 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-yellow-300">
+            <iframe class="w-full aspect-video bg-black/40 border-none block" src="about:blank" title="Туторијал 3"
+              allowfullscreen></iframe>
+            <div class="text-white text-center px-3 py-2.5 bg-black/20 text-base"
+              style="font-family:'Fredoka One',cursive; letter-spacing:0.5px;">✍️ Пишување — Дел 1</div>
+          </div>
+          <div
+            class="rounded-[20px] overflow-hidden border-[5px] border-white/20 bg-black/25 flex flex-col cursor-pointer transition-all duration-150 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-yellow-300">
+            <iframe class="w-full aspect-video bg-black/40 border-none block" src="about:blank" title="Туторијал 4"
+              allowfullscreen></iframe>
+            <div class="text-white text-center px-3 py-2.5 bg-black/20 text-base"
+              style="font-family:'Fredoka One',cursive; letter-spacing:0.5px;">🌟 Зборови и слики</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <script src="script.js">
+  </script>
+
+</body>
+
+</html>
